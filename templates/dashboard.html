@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head_scripts %}<script src="/static/js/vendor/chart.umd.js" defer></script>{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="period">
+    <button type="button" class="btn btn-quiet btn-icon" id="prev-period" aria-label="Previous month">&#8249;</button>
+    <h1 id="period-title"><span class="sr-only">Dashboard: </span><span id="period-label">&nbsp;</span></h1>
+    <button type="button" class="btn btn-quiet btn-icon" id="next-period" aria-label="Next month">&#8250;</button>
+  </div>
+  <button type="button" class="btn btn-quiet btn-small" id="all-time" aria-pressed="false">All time</button>
+  <span class="spacer"></span>
+  <a class="btn" href="/add">Add transaction</a>
+</div>
+
+<div id="dashboard-body" hidden>
+  <div class="dash-top">
+    <section aria-label="Summary">
+      <dl class="stmt">
+        <div class="stmt-row"><dt>Income</dt><dd class="in" id="s-income"></dd></div>
+        <div class="stmt-row"><dt>Expenses</dt><dd class="out" id="s-expenses"></dd></div>
+        <div class="stmt-row stmt-total"><dt>Balance</dt><dd id="s-balance"></dd></div>
+      </dl>
+      <p class="saved-note" id="s-saved"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="trend-heading">
+      <h2 id="trend-heading">Spending through the month</h2>
+      <div class="chart-box" id="trend-box">
+        <canvas id="trend-chart" role="img" aria-label=""></canvas>
+      </div>
+      <p class="muted" id="trend-empty" hidden>No spending recorded in this period.</p>
+      <details class="data-details" id="trend-details">
+        <summary>View as table</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Spending figures">
+          <table class="plain-table">
+            <thead id="trend-head"></thead>
+            <tbody id="trend-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <section class="cat-section" aria-labelledby="cat-heading">
+    <h2 id="cat-heading" style="margin-bottom:14px">Spending by category</h2>
+    <div class="cat-panel" id="cat-panel">
+      <div class="chart-box donut" id="cat-box">
+        <canvas id="cat-chart" role="img" aria-label=""></canvas>
+      </div>
+      <ul class="cat-list" id="cat-list"></ul>
+    </div>
+    <p class="muted" id="cat-empty" hidden>No expenses in this period.</p>
+  </section>
+
+  <section class="insights-panel" aria-labelledby="insights-heading">
+    <h2 id="insights-heading" style="margin-bottom:14px">Insights</h2>
+    <div class="insights-grid" id="insights-grid"></div>
+    <p class="muted" id="insights-empty" hidden>No expenses in this period yet.</p>
+    <p class="muted" id="insights-unavailable" hidden>Insights cover one month at a time -- pick a month to see them.</p>
+  </section>
+
+  <section aria-labelledby="recent-heading">
+    <div class="section-head">
+      <h2 id="recent-heading">Recent transactions</h2>
+      <a id="view-all" href="/history">View all transactions</a>
+    </div>
+    <table class="ledger" id="recent-table">
+      <caption class="sr-only">Recent transactions</caption>
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Description</th>
+          <th scope="col">Category</th>
+          <th scope="col" class="num">Money in</th>
+          <th scope="col" class="num">Money out</th>
+        </tr>
+      </thead>
+      <tbody id="recent-rows"></tbody>
+    </table>
+    <div class="empty" id="recent-empty" hidden>
+      <p class="title" id="recent-empty-title">No transactions in this period</p>
+      <a class="btn" href="/add">Add transaction</a>
+    </div>
+  </section>
+</div>
+
+<p class="muted" id="dashboard-loading" role="status">Loading your accounts…</p>
+{% endblock %}

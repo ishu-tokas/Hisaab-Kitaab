@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block head_scripts %}<script src="/static/js/vendor/chart.umd.js" defer></script>{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Reports</h1>
+  <span class="spacer"></span>
+  <div class="field">
+    <label for="range">Period</label>
+    <select id="range">
+      <option value="6">Last 6 months</option>
+      <option value="12">Last 12 months</option>
+    </select>
+  </div>
+</div>
+
+<div id="reports-body" hidden>
+  <section class="report-section" aria-labelledby="bar-heading">
+    <h2 id="bar-heading">Income and expenses by month</h2>
+    <div class="chart-box tall" id="bar-box">
+      <canvas id="bar-chart" role="img" aria-label=""></canvas>
+    </div>
+  </section>
+
+  <section class="report-section" aria-labelledby="table-heading">
+    <h2 id="table-heading">Month by month</h2>
+    <table class="ledger monthly">
+      <caption class="sr-only">Money in, money out, balance and savings for each month</caption>
+      <thead>
+        <tr>
+          <th scope="col">Month</th>
+          <th scope="col" class="num">Money in</th>
+          <th scope="col" class="num">Money out</th>
+          <th scope="col" class="num">Balance</th>
+          <th scope="col" class="num">Saved</th>
+        </tr>
+      </thead>
+      <tbody id="monthly-rows"></tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Total</th>
+          <td class="num m-in" id="mt-in"></td>
+          <td class="num m-out" id="mt-out"></td>
+          <td class="num balance-cell" id="mt-balance"><span></span></td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+</div>
+
+<div class="empty" id="reports-empty" hidden>
+  <p class="title" id="reports-empty-title">No transactions in this period</p>
+  <p class="muted">Add some income or expenses and they'll show up here, month by month.</p>
+  <a class="btn" href="/add">Add transaction</a>
+</div>
+
+<p class="muted" id="reports-loading" role="status">Loading reports…</p>
+{% endblock %}
