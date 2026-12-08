@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Transactions</h1>
+  <span class="spacer"></span>
+  <a class="btn btn-quiet" id="export-csv" href="/transactions/export/csv">Export CSV</a>
+  <a class="btn" href="/add">Add transaction</a>
+</div>
+
+<form class="filters" id="filters" aria-label="Filter transactions" novalidate>
+  <div class="field">
+    <label for="f-type">Type</label>
+    <select id="f-type">
+      <option value="">All types</option>
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-category">Category</label>
+    <select id="f-category"><option value="">All categories</option></select>
+  </div>
+  <div class="field">
+    <label for="f-period">Period</label>
+    <select id="f-period">
+      <option value="all">All time</option>
+      <option value="this">This month</option>
+      <option value="last">Last month</option>
+      <option value="custom">Date range</option>
+    </select>
+  </div>
+  <div class="field" id="f-from-wrap" hidden>
+    <label for="f-from">From</label>
+    <input id="f-from" type="date">
+  </div>
+  <div class="field" id="f-to-wrap" hidden>
+    <label for="f-to">To</label>
+    <input id="f-to" type="date">
+  </div>
+  <button type="button" class="btn btn-quiet" id="clear-filters" hidden>Clear filters</button>
+  <p class="field-error filter-error" id="filter-error" role="alert"></p>
+</form>
+
+<table class="ledger" id="ledger" hidden>
+  <caption class="sr-only">Transactions</caption>
+  <thead>
+    <tr>
+      <th scope="col">Date</th>
+      <th scope="col">Description</th>
+      <th scope="col">Category</th>
+      <th scope="col" class="num">Money in</th>
+      <th scope="col" class="num">Money out</th>
+      <th scope="col" class="act"><span class="sr-only">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody id="rows"></tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="3" id="foot-label">Total</th>
+      <td class="num in" id="t-in"></td>
+      <td class="num out" id="t-out"></td>
+      <td></td>
+    </tr>
+    <tr>
+      <th scope="row" colspan="3">Balance</th>
+      <td class="num balance-cell" id="t-balance" colspan="2"><span></span></td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+
+<nav class="pager" id="pager" aria-label="Pages" hidden>
+  <span id="pager-status"></span>
+  <span class="buttons">
+    <button type="button" class="btn btn-quiet btn-small" id="prev-page">Previous</button>
+    <button type="button" class="btn btn-quiet btn-small" id="next-page">Next</button>
+  </span>
+</nav>
+
+<div class="empty" id="empty" hidden>
+  <p class="title" id="empty-title"></p>
+  <p class="muted" id="empty-text"></p>
+  <a class="btn" id="empty-add" href="/add" hidden>Add transaction</a>
+  <button type="button" class="btn btn-quiet" id="empty-clear" hidden>Clear filters</button>
+</div>
+
+<p class="muted" id="loading" role="status">Loading transactions…</p>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title">Delete this transaction?</h2>
+    <p id="confirm-text" class="muted"></p>
+    <div class="dialog-actions">
+      <button type="submit" class="btn btn-quiet" value="cancel">Cancel</button>
+      <button type="submit" class="btn btn-danger" value="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

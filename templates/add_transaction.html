@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{% if edit_id %}Edit transaction{% else %}Add transaction{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{% if edit_id %}Edit transaction{% else %}Add transaction{% endif %}</h1>
+</div>
+
+<div class="form-card">
+  <form id="tx-form" novalidate{% if edit_id %} data-edit-id="{{ edit_id }}"{% endif %} hidden>
+    <div class="field">
+      <span class="label" id="type-label">Type</span>
+      <div class="segmented" role="radiogroup" aria-labelledby="type-label">
+        <input type="radio" name="type" id="type-expense" value="expense" checked>
+        <label for="type-expense">Expense</label>
+        <input type="radio" name="type" id="type-income" value="income">
+        <label for="type-income">Income</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="amount">Amount</label>
+      <div class="amount-wrap">
+        <span class="currency" aria-hidden="true">₹</span>
+        <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required aria-describedby="amount-error">
+      </div>
+      <p class="field-error" id="amount-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" name="category_id" required aria-describedby="category-error"></select>
+      <p class="field-error" id="category-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" required aria-describedby="date-error">
+      <p class="field-error" id="date-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="note">Note <span class="muted" style="font-weight:400">(optional)</span></label>
+      <input id="note" name="note" type="text" maxlength="255" autocomplete="off" placeholder="What was it for?" aria-describedby="note-error">
+      <p class="field-error" id="note-error"></p>
+      <p class="suggest-chip" id="suggest-chip" role="status" hidden></p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn" id="submit">{% if edit_id %}Save changes{% else %}Add transaction{% endif %}</button>
+      <a class="btn btn-quiet" href="{% if edit_id %}/history{% else %}/{% endif %}">Cancel</a>
+    </div>
+  </form>
+
+  <div class="empty" id="not-found" hidden>
+    <p class="title">This transaction doesn't exist</p>
+    <p class="muted">It may have been deleted.</p>
+    <a class="btn" href="/history">Back to transactions</a>
+  </div>
+
+  <p class="muted" id="form-loading" role="status">Loading…</p>
+</div>
+{% endblock %}

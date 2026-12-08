@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - Hisaab Kitaab</title>
+  <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block head_scripts %}{% endblock %}
+  <script src="/static/js/script.js" defer></script>
+</head>
+<body data-page="{{ page }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <a class="brand" href="/" aria-label="Hisaab Kitaab, go to dashboard">
+    <span class="brand-hi" lang="hi">हिसाब किताब</span>
+    <span class="brand-en">Hisaab Kitaab</span>
+  </a>
+
+  <div class="topbar">
+    <form class="search" action="/history" method="get" role="search">
+      <input id="search" type="search" name="q" placeholder="Search transactions" aria-label="Search transactions" maxlength="100" autocomplete="off">
+    </form>
+    <span class="topbar-month" id="current-month"></span>
+    <span class="avatar" title="Sign-in comes in a later version" aria-hidden="true">HK</span>
+  </div>
+
+  {% set nav = [
+    ('dashboard', '/', 'Dashboard', 'Dashboard'),
+    ('transactions', '/history', 'Transactions', 'Transactions'),
+    ('add', '/add', 'Add transaction', 'Add'),
+    ('budgets', '/budgets', 'Budgets', 'Budgets'),
+    ('reports', '/reports', 'Reports', 'Reports'),
+  ] %}
+  <nav class="sidebar" aria-label="Main">
+    <ul>
+      {% for key, href, label, short in nav %}
+      <li>
+        <a href="{{ href }}"{% if key == page %} aria-current="page"{% endif %}>
+          <span class="nav-long">{{ label }}</span><span class="nav-short">{{ short }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="page">
+      <div id="page-error" class="notice notice-error" role="alert" hidden></div>
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
