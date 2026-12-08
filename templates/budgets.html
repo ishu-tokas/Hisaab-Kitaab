@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Budgets{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="period">
+    <button type="button" class="btn btn-quiet btn-icon" id="prev-period" aria-label="Previous month">&#8249;</button>
+    <h1 id="period-title"><span class="sr-only">Budgets: </span><span id="period-label">&nbsp;</span></h1>
+    <button type="button" class="btn btn-quiet btn-icon" id="next-period" aria-label="Next month">&#8250;</button>
+  </div>
+</div>
+
+<div id="budgets-body" hidden>
+  <section class="panel budget-form-panel" aria-labelledby="budget-form-heading">
+    <h2 id="budget-form-heading"><span id="budget-form-mode">Set a budget</span></h2>
+    <form id="budget-form" novalidate>
+      <div class="field">
+        <label for="budget-category">Category</label>
+        <select id="budget-category" required aria-describedby="budget-category-error"></select>
+        <p class="field-error" id="budget-category-error"></p>
+      </div>
+      <div class="field">
+        <label for="budget-amount">Monthly budget</label>
+        <div class="amount-wrap">
+          <span class="currency" aria-hidden="true">₹</span>
+          <input id="budget-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required aria-describedby="budget-amount-error">
+        </div>
+        <p class="field-error" id="budget-amount-error"></p>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn" id="budget-submit">Save budget</button>
+        <button type="button" class="btn btn-quiet" id="budget-cancel" hidden>Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="budget-list-heading">
+    <h2 id="budget-list-heading" class="sr-only">Budgets by category</h2>
+    <ul class="budget-list" id="budget-list"></ul>
+  </section>
+
+  <section class="report-section" aria-labelledby="recurring-heading">
+    <div class="section-head">
+      <h2 id="recurring-heading">Recurring transactions</h2>
+      <button type="button" class="btn btn-quiet btn-small" id="recurring-add-toggle" aria-expanded="false">+ Add recurring</button>
+    </div>
+    <p class="muted" style="margin-bottom:16px">
+      Rent, salary, subscriptions — anything that repeats every month. Logging one adds a real transaction
+      dated today; nothing is ever added automatically.
+    </p>
+
+    <form id="recurring-form" class="form-card" novalidate hidden>
+      <div class="field">
+        <span class="label" id="recurring-type-label">Type</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="recurring-type-label">
+          <input type="radio" name="r-type" id="r-type-expense" value="expense" checked>
+          <label for="r-type-expense">Expense</label>
+          <input type="radio" name="r-type" id="r-type-income" value="income">
+          <label for="r-type-income">Income</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="r-amount">Amount</label>
+        <div class="amount-wrap">
+          <span class="currency" aria-hidden="true">₹</span>
+          <input id="r-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required aria-describedby="r-amount-error">
+        </div>
+        <p class="field-error" id="r-amount-error"></p>
+      </div>
+      <div class="field">
+        <label for="r-category">Category</label>
+        <select id="r-category" required aria-describedby="r-category-error"></select>
+        <p class="field-error" id="r-category-error"></p>
+      </div>
+      <div class="field">
+        <label for="r-day">Day of month</label>
+        <input id="r-day" type="number" min="1" max="28" step="1" required aria-describedby="r-day-error">
+        <p class="field-error" id="r-day-error"></p>
+      </div>
+      <div class="field">
+        <label for="r-note">Note <span class="muted" style="font-weight:400">(optional)</span></label>
+        <input id="r-note" type="text" maxlength="255" autocomplete="off" placeholder="What is it?">
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn" id="recurring-submit">Add recurring transaction</button>
+        <button type="button" class="btn btn-quiet" id="recurring-form-cancel">Cancel</button>
+      </div>
+    </form>
+
+    <ul class="recurring-list" id="recurring-list"></ul>
+    <p class="muted" id="recurring-empty" hidden>No recurring transactions set up yet.</p>
+  </section>
+</div>
+
+<div class="empty" id="budgets-empty" hidden>
+  <p class="title">No expense categories yet</p>
+  <p class="muted">Add an expense transaction first, then come back to set a budget for its category.</p>
+  <a class="btn" href="/add">Add transaction</a>
+</div>
+
+<p class="muted" id="budgets-loading" role="status">Loading budgets…</p>
+{% endblock %}
