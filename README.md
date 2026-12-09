@@ -7,8 +7,27 @@ ledger page: ruled lines, a red margin rule, separate "Money in" and
 
 > Status: **V1.0 in progress.** Backend, web interface, the analytics
 > dashboard, and the advanced features (Stages 1-7) are built; Stage 8
-> (testing and debugging) is done -- 186 tests, 99% coverage. Screenshots,
-> GitHub/README polish and deployment come next.
+> (testing and debugging) is done -- 186 tests, 99% coverage. Deployment
+> comes next.
+
+## Screenshots
+
+| Dashboard | Reports |
+|---|---|
+| ![Dashboard: income, expenses, balance, a cumulative spending chart and spending by category](docs/screenshots/dashboard.png) | ![Reports: income vs. expenses by month, as grouped bars, with a month-by-month table](docs/screenshots/reports.png) |
+
+| Budgets | Add transaction |
+|---|---|
+| ![Budgets: a progress bar per category, amber past 80%, red once exceeded](docs/screenshots/budgets.png) | ![Add transaction: typing a note suggests a category automatically](docs/screenshots/add-transaction.png) |
+
+<details>
+<summary>More: transactions list, and the dashboard on a phone</summary>
+
+![Transactions: filters, search, Export CSV, edit and delete](docs/screenshots/transactions.png)
+
+<img src="docs/screenshots/dashboard-mobile.png" alt="The dashboard on a phone-sized screen, with a bottom tab bar" width="320">
+
+</details>
 
 ## Run it
 
