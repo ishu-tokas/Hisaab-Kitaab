@@ -1,14 +1,17 @@
 # Hisaab Kitaab
 
+**Live at [hisaab-kitaab-tm1b.onrender.com](https://hisaab-kitaab-tm1b.onrender.com/)**
+(free-tier hosting: the first request after a quiet spell can take ~30-50s to
+wake up, and the database resets on redeploy -- see [Deploying it](#deploying-it)).
+
 A personal expense manager: record income and expenses, organise them into
 categories, and see where your money goes. The interface is laid out like a
 ledger page: ruled lines, a red margin rule, separate "Money in" and
 "Money out" columns, and a balance with a double underline.
 
-> Status: **V1.0 in progress.** Backend, web interface, the analytics
-> dashboard, and the advanced features (Stages 1-7) are built; Stage 8
-> (testing and debugging) is done -- 186 tests, 99% coverage. Deployment
-> comes next.
+> Status: **V1.0 complete.** All 10 stages are built and tested: backend,
+> web interface, the analytics dashboard, the advanced features, a 186-test
+> suite at 99% coverage, and a live deployment.
 
 ## Screenshots
 
@@ -135,6 +138,24 @@ with an accessible label and a "View as table" fallback alongside it.
   spending category, the largest single expense, the most frequent expense
   category, the change in spending versus last month, and average daily
   spending, all for the selected month.
+
+## Deploying it
+
+Deployed on [Render](https://render.com) as a free web service, configured by
+the `render.yaml` in this repo:
+
+- **Build:** `pip install -r requirements.txt`
+- **Start:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+- **Health check:** `/health`
+
+The free plan has no persistent disk, so `hisaab.db` lives on the
+container's local filesystem: it survives restarts (the app sleeping and
+waking up) but is wiped on every redeploy. To keep data across deploys,
+upgrade the service to Render's Starter plan or above, uncomment the `disk:`
+block in `render.yaml`, and point `DATABASE_URL` at a path under that disk's
+mount (e.g. `sqlite:////var/data/hisaab.db` -- four slashes, an absolute
+path) -- or migrate to a managed Postgres database for a production-grade
+setup.
 
 ## Project layout
 
